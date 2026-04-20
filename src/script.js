@@ -1,113 +1,133 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // 1. Referencias a elementos del DOM
     const btnExtraer = document.getElementById('btnExtraer');
-    const resultadoDiv = document.getElementById('resultado');
     const inputHTML = document.getElementById('input');
+    const contenedorBotonGuardar = document.getElementById('contenedor-boton-guardar');
 
-    // --- NUEVO: Cargar último registro al iniciar ---
+    // Variable global para comparar con la nueva extracción
+    let listaAnteriorGlobal = [];
+
+    // 2. Inicialización
     cargarUltimoRegistro();
 
-    function formatearFecha(fechaSucia) {
-    // Convertimos el string de MySQL a objeto Date
-    // Reemplazamos '-' por '/' para que Safari y otros navegadores no den error
-    const fecha = new Date(fechaSucia.replace(/-/g, "/"));
-
-    // Opciones para el día: "Lunes, 19 de Abr"
-    const opcionesFecha = { weekday: 'long', day: 'numeric', month: 'short' };
-    const diaLegible = fecha.toLocaleDateString('es-MX', opcionesFecha);
-
-    // Opciones para la hora en formato 12h
-    let horas = fecha.getHours();
-    const minutos = fecha.getMinutes().toString().padStart(2, '0');
-    const ampm = horas >= 12 ? 'pm' : 'am';
-    
-    horas = horas % 12;
-    horas = horas ? horas : 12; // Si es 0, poner 12
-
-    return `${diaLegible} a las ${horas}:${minutos} ${ampm}`;
-}
-
-// Así se usará en tu función cargarUltimoRegistro()
-async function cargarUltimoRegistro() {
-    try {
-        const response = await fetch('back/obtener_ultimo.php');
-        const res = await response.json();
-
-        if (res.success) {
-            const fechaHoraAmigable = formatearFecha(res.fecha);
-            
-            const infoFecha = document.createElement('p');
-            infoFecha.className = 'fecha-registro';
-            // Capitalizamos la primera letra (ej: "lunes" -> "Lunes")
-            const textoFinal = fechaHoraAmigable.charAt(0).toUpperCase() + fechaHoraAmigable.slice(1);
-            
-            infoFecha.innerHTML = `📅 ${textoFinal}`;
-            
-            resultadoDiv.parentNode.insertBefore(infoFecha, resultadoDiv);
-            renderizarSeguidores(res.data);
-        }
-    } catch (error) {
-        console.error("Error al cargar:", error);
-    }
-}
-
-    function renderizarSeguidores(seguidores) {
-    resultadoDiv.innerHTML = ''; 
-    
-    seguidores.forEach(usuario => {
-        const card = document.createElement('div');
-        card.className = 'card-seguidor';
-        
-        // Estructura interna con el nuevo botón
-        card.innerHTML = `
-            <div class="info">
-                <span class="nombre">${usuario.nombre}</span>
-                <span class="username">@${usuario.username}</span>
-            </div>
-            <button class="btn-perfil">Ver perfil</button>
-        `;
-        
-        // Seleccionamos el botón específico dentro de ESTA tarjeta
-        const btnPerfil = card.querySelector('.btn-perfil');
-        
-        // El evento ahora solo vive en el botón
-        btnPerfil.addEventListener('click', (e) => {
-            // e.stopPropagation(); // Opcional: evita que el clic suba a la card
-            const url = `https://www.instagram.com/${usuario.username}/`;
-            window.open(url, '_blank');
-        });
-        
-        resultadoDiv.appendChild(card);
-    });
-}  
-
+    // 3. Evento Principal: Extraer y Comparar
     btnExtraer.addEventListener('click', () => {
-        const seguidores = extraerSeguidoresDesdeHTML(inputHTML.value);
+        const nuevaLista = extraerSeguidoresDesdeHTML(inputHTML.value);
 
-        if (seguidores.length > 0) {
-            renderizarSeguidores(seguidores);
-            mostrarBotonGuardar(seguidores);
+        if (nuevaLista.length > 0) {
+            // 1. Identificar contenedores
+            const contenedorComparativa = document.querySelector('.comparativa-listas');
+            const colNueva = document.querySelectorAll('.col-lista')[1];
+
+            // 2. Activar el modo comparación (Divide la pantalla en 2)
+            contenedorComparativa.classList.add('comparativa-activa');
+            colNueva.classList.add('active');
+
+            // 3. Ejecutar el resto de la lógica que ya tenías
+            compararListas(listaAnteriorGlobal, nuevaLista);
+            
+            const pSubtituloNueva = colNueva.querySelector('.subtitulo');
+            pSubtituloNueva.innerHTML = `
+                <span>Recién extraída</span>
+                <span class="contador-badge">${nuevaLista.length} seguidores</span>
+            `;
+
+            renderizarLista(nuevaLista, 'lista-nueva');
+            mostrarBotonGuardar(nuevaLista);
         }
     });
+
+    // --- FUNCIONES DE SOPORTE ---
+
+    async function cargarUltimoRegistro() {
+        try {
+            const res = await fetch('back/obtener_ultimo.php').then(r => r.json());
+            if (res.success) {
+                listaAnteriorGlobal = res.data;
+                document.getElementById('fecha-anterior').innerHTML = `
+                    <span>${formatearFecha(res.fecha)}</span>
+                    <span class="contador-badge">${res.data.length} seguidores</span>
+                `;
+                renderizarLista(listaAnteriorGlobal, 'lista-anterior');
+                document.querySelector('.col-lista').classList.add('active'); 
+            }
+        } catch (error) {
+            console.error("Error cargando BDD:", error);
+        }
+    }
+
+    function compararListas(anterior, nueva) {
+        const sectionCambios = document.getElementById('seccion-cambios');
+        const divNuevos = document.getElementById('nuevos-seguidores');
+        const divPerdidos = document.getElementById('perdidos-seguidores');
+        const h3Cambios = sectionCambios.querySelector('h3');
+
+        const nuevos = nueva.filter(n => !anterior.some(a => a.username === n.username));
+        const perdidos = anterior.filter(a => !nueva.some(n => n.username === a.username));
+
+        // Mostrar siempre la sección de cambios al extraer
+        sectionCambios.style.display = 'block';
+
+        if (nuevos.length === 0 && perdidos.length === 0) {
+            h3Cambios.innerText = "✅ No se han detectado cambios";
+            divNuevos.innerHTML = '<p style="color:#666; font-size:0.9rem;">Todo sigue igual.</p>';
+            divPerdidos.innerHTML = '<p style="color:#666; font-size:0.9rem;">Nadie se ha ido.</p>';
+        } else {
+            h3Cambios.innerText = "⚠️ Cambios detectados";
+            divNuevos.innerHTML = nuevos.length > 0 
+                ? nuevos.map(u => `<div class="card-mini nuevo">🆕 @${u.username}</div>`).join('')
+                : '<p style="color:#666; font-size:0.8rem;">Sin nuevos seguidores.</p>';
+                
+            divPerdidos.innerHTML = perdidos.length > 0 
+                ? perdidos.map(u => `<div class="card-mini perdido">❌ @${u.username}</div>`).join('')
+                : '<p style="color:#666; font-size:0.8rem;">Nadie te dejó de seguir.</p>';
+        }
+    }
+
+    function renderizarLista(data, elementId) {
+        const contenedor = document.getElementById(elementId);
+        if (!contenedor) return;
+
+        contenedor.innerHTML = data.map(u => `
+            <div class="card-seguidor">
+                <div class="info">
+                    <span class="nombre">${u.nombre || 'Sin nombre'}</span>
+                    <span class="username">@${u.username}</span>
+                </div>
+                <button class="btn-perfil" onclick="window.open('https://instagram.com/${u.username}', '_blank')">Ver perfil</button>
+            </div>
+        `).join('');
+    }
+
+    function formatearFecha(fechaSucia) {
+        const fecha = new Date(fechaSucia.replace(/-/g, "/"));
+        const opcionesFecha = { weekday: 'long', day: 'numeric', month: 'short' };
+        const diaLegible = fecha.toLocaleDateString('es-MX', opcionesFecha);
+        
+        let horas = fecha.getHours();
+        const minutos = fecha.getMinutes().toString().padStart(2, '0');
+        const ampm = horas >= 12 ? 'pm' : 'am';
+        horas = horas % 12 || 12;
+
+        return `${diaLegible} a las ${horas}:${minutos} ${ampm}`;
+    }
 
     function mostrarBotonGuardar(data) {
-        // Evitar duplicar el botón si ya existe
-        if (document.getElementById('btnGuardarBDD')) return;
-
+        // Limpiamos el contenedor por si ya había un botón
+        contenedorBotonGuardar.innerHTML = '';
+        
         const btnGuardar = document.createElement('button');
         btnGuardar.id = 'btnGuardarBDD';
-        btnGuardar.textContent = 'Agregar registro a BDD';
-        btnGuardar.className = 'btn-guardar';
+        btnGuardar.textContent = 'Guardar esta lista en BDD';
+        btnGuardar.className = 'btn-guardar'; // Asegúrate de darle estilo en CSS
 
         btnGuardar.addEventListener('click', () => {
             Swal.fire({
-                title: '¿Estás seguro?',
-                text: `Vas a guardar una lista con ${data.length} seguidores.`,
+                title: '¿Guardar nueva lista?',
+                text: `Se registrarán ${data.length} seguidores actuales.`,
                 icon: 'question',
                 showCancelButton: true,
-                confirmButtonColor: '#03dac6',
-                cancelButtonColor: '#cf6679',
-                confirmButtonText: 'Sí, agregar',
-                cancelButtonText: 'Cancelar',
+                confirmButtonText: 'Sí, guardar',
                 background: '#1e1e1e',
                 color: '#fff'
             }).then((result) => {
@@ -116,9 +136,7 @@ async function cargarUltimoRegistro() {
                 }
             });
         });
-
-        // Insertar el botón después del título o antes del grid
-        resultadoDiv.parentNode.insertBefore(btnGuardar, resultadoDiv);
+        contenedorBotonGuardar.appendChild(btnGuardar);
     }
 
     async function enviarABDD(jsonSeguidores) {
