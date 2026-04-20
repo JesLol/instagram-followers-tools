@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IG Tools - Seguidos vs Seguidores</title>
+    <link rel="stylesheet" href="../src/style.css">
+    <link rel="stylesheet" href="../src/seguidores-style.css">
+</head>
+<body class="dark-mode">
+    <div class="pantalla">
+        <header class="sidebar">
+            <nav><a href="../index.html" style="color: var(--accent-teal); text-decoration: none;">← Volver al inicio</a></nav>
+            <h2>¿Quién no me sigue?</h2>
+            <p>Pega aquí tu lista de <b>Seguidos</b> (Following) para comparar.</p>
+            <textarea id="inputSeguidos" placeholder="Pega el HTML de seguidos aquí..."></textarea>
+            <button id="btnCompararMutuo" class="btn-guardar" style="background-color: var(--accent-teal); color: #000;">Analizar Cruce</button>
+        </header>
+
+        <main class="content">
+            <section id="seccion-no-follow" class="panel-cambios" style="display: none; border-color: var(--error-red);">
+                <h3>⚠️ Usuarios que no te siguen de vuelta</h3>
+                <div id="lista-no-follow" class="grid-seguidores"></div>
+            </section>
+
+            <section class="comparativa-listas">
+                <div class="col-lista active">
+                    <h3>Mis Seguidores</h3>
+                    <p id="info-seguidores" class="subtitulo"></p>
+                    <div id="lista-seguidores-base" class="grid-seguidores"></div>
+                </div>
+                <div class="col-lista" id="col-seguidos">
+                    <h3>Mis Seguidos</h3>
+                    <p id="info-seguidos" class="subtitulo"></p>
+                    <div id="lista-seguidos-input" class="grid-seguidores"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../src/script-extractor.js"></script>
+    <script src="seguidos.js"></script>
+</body>
+</html>

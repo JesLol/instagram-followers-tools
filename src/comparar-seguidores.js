@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function cargarUltimoRegistro() {
         try {
-            const res = await fetch('back/obtener_ultimo.php').then(r => r.json());
+            const res = await fetch('../back/obtener_ultimo.php').then(r => r.json());
             if (res.success) {
                 listaAnteriorGlobal = res.data;
                 document.getElementById('fecha-anterior').innerHTML = `
@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function enviarABDD(jsonSeguidores) {
         try {
-            const response = await fetch('back/guardar_seguidores.php', {
+            const response = await fetch('../back/guardar_seguidores.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(jsonSeguidores)
@@ -169,12 +169,9 @@ function extraerSeguidoresDesdeHTML(htmlString) {
     //crear un elemento temporal para parsear el html (importante xd)
     const parser = new DOMParser();
     const doc = parser.parseFromString(htmlString, 'text/html');
-
     const resultados = [];
-
     //todos los bloques principales de seguidores
     const bloques = doc.querySelectorAll('div.x1qnrgzn');
-
     bloques.forEach(bloque => {
         //extraer username del href
         const enlace = bloque.querySelector('a[href^="/"]');
@@ -183,14 +180,12 @@ function extraerSeguidoresDesdeHTML(htmlString) {
             let href = enlace.getAttribute('href');
             username = href.replace(/^\/|\/$/g, '').trim(); // quitar barras iniciales y finales
         }
-
         //extraer el nombre
         const nombreSpan = bloque.querySelector('span.x1lliihq.x193iq5w.x6ikm8r.x10wlt62.xlyipyv.xuxw1ft');
         let nombre = null;
         if (nombreSpan) {
             nombre = nombreSpan.textContent.trim();
         }
-
         if (username) {
             resultados.push({
                 username: username,

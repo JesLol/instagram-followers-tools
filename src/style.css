@@ -1,4 +1,3 @@
-/* Paleta de colores Dark Mode */
 :root {
     --bg: #121212;
     --panel-dark: #1e1e1e;
@@ -6,6 +5,7 @@
     --accent-teal: #03dac6;
     --error-red: #cf6679;
     --border: #333;
+    --text-dim: #a0a0a0;
 }
 
 * {
@@ -15,235 +15,32 @@
 }
 
 body {
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     background-color: var(--bg);
     color: #e0e0e0;
-    display: flex;
-    justify-content: center;
-    padding: 20px;
+    line-height: 1.6;
 }
 
-/* El contenedor "Pantalla" del dibujo */
 .pantalla {
     width: 100%;
     max-width: 1200px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    margin: 0 auto;
+    padding: 40px 20px;
 }
 
-/* SECCIÓN HEADER (Arriba: Textarea y Botón) */
-header.sidebar {
-    background-color: var(--panel-dark);
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+/* Añade esto a tu archivo de seguidores-style.css si no está */
+.panel-cambios#seccion-no-follow {
+    border-color: var(--error-red);
+    background: rgba(207, 102, 121, 0.05);
 }
 
-header h2 {
-    color: var(--accent-purple);
-    font-size: 1.5rem;
-    font-weight: 300;
+.panel-cambios#seccion-no-follow h3 {
+    color: var(--error-red);
 }
 
-textarea {
+/* Para que el textarea se vea bien en el sidebar */
+textarea#inputSeguidos {
     width: 100%;
-    height: 100px;
-    background: #2c2c2c;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: #fff;
-    padding: 12px;
-    font-family: monospace;
-    resize: none;
-}
-
-#btnExtraer {
-    width: fit-content;
-    padding: 10px 30px;
-    background-color: var(--accent-teal);
-    color: #000;
-    border: none;
-    border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-#btnExtraer:hover {
-    background-color: #018786;
-    transform: translateY(-2px);
-}
-
-/* SECCIÓN MAIN (Abajo: Cambios y Listas) */
-main.content {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-/* Bloque de Cambios (Ocupa el ancho superior del Main) */
-.panel-cambios {
-    background: #1a1a1a;
-    border: 1px solid var(--accent-purple);
-    border-radius: 12px;
-    padding: 20px;
-}
-
-.grid-cambios {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-top: 10px;
-}
-
-.comparativa-listas {
-    display: grid;
-    grid-template-columns: 1fr; /* Una columna al inicio */
-    gap: 20px;
-    transition: all 0.4s ease; /* Transición suave para el cambio de tamaño */
-}
-
-/* Estado cuando hay comparación: Se divide en dos */
-.comparativa-listas.comparativa-activa {
-    grid-template-columns: 1fr 1fr;
-}
-
-/* Aseguramos que las listas tengan un ancho consistente */
-.col-lista {
-    background: var(--panel-dark);
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    min-height: 400px;
-    width: 100%; /* Ocupar el ancho del grid */
-}
-
-/* La columna anterior siempre es visible */
-.col-lista:first-child {
-    display: block;
-}
-
-/* La columna nueva solo se muestra con la clase active */
-.col-lista:last-child {
-    display: none;
-}
-
-.col-lista:last-child.active {
-    display: block;
-}
-
-.col-lista h3 {
-    margin-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 10px;
-    color: var(--accent-purple);
-}
-
-/* Grid de seguidores dentro de las columnas */
-.grid-seguidores {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 15px;
-    margin-top: 15px;
-}
-
-/* Estilo de las Cards */
-.card-seguidor {
-    background: #252525;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid transparent;
-}
-
-.card-seguidor .nombre {
-    display: block;
-    font-weight: bold;
-    font-size: 0.9rem;
-}
-
-.card-seguidor .username {
-    display: block;
-    color: #888;
-    font-size: 0.8rem;
-    margin-bottom: 8px;
-}
-
-.btn-perfil {
-    width: 100%;
-    background: transparent;
-    border: 1px solid var(--accent-teal);
-    color: var(--accent-teal);
-    padding: 5px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 0.75rem;
-}
-
-.btn-perfil:hover {
-    background: var(--accent-teal);
-    color: #000;
-}
-
-/* Clases para los mini-badges de cambios */
-.card-mini {
-    padding: 8px;
-    margin: 4px 0;
-    border-radius: 4px;
-    font-size: 0.85rem;
-}
-.nuevo { background: rgba(3, 218, 198, 0.1); color: var(--accent-teal); }
-.perdido { background: rgba(207, 102, 121, 0.1); color: var(--error-red); }
-
-/* Estilo para el botón de guardar en la BDD */
-.btn-guardar {
-    width: 100%;
-    background-color: var(--accent-purple);
-    color: #121212;
-    border: none;
-    padding: 14px;
-    border-radius: 8px;
-    font-weight: bold;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-top: 10px;
-}
-
-.btn-guardar:hover {
-    background-color: #d1b2ff;
-    box-shadow: 0 0 15px rgba(187, 134, 252, 0.4);
-    transform: translateY(-2px);
-}
-
-/* Contadores de seguidores */
-.subtitulo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #a0a0a0;
-    font-size: 0.85rem;
-    margin-top: 5px;
-}
-
-.contador-badge {
-    background: #333;
-    color: var(--accent-teal);
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-family: monospace;
-    font-weight: bold;
-}
-
-/* Ajuste para las columnas de lista */
-.col-lista {
-    display: none; /* Se ocultan por defecto hasta que haya datos */
-}
-
-/* Mostrar cuando tengan la clase active */
-.col-lista.active {
-    display: block;
+    height: 150px;
+    margin: 15px 0;
 }

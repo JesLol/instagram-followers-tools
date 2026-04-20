@@ -1,0 +1,96 @@
+/* Header del Panel Principal */
+header.sidebar {
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    background: transparent; /* Quitamos fondos pesados para el home */
+    border: none;
+}
+
+header h1 {
+    font-size: 3rem;
+    color: var(--accent-purple);
+    text-shadow: 0 0 20px rgba(187, 134, 252, 0.3);
+    margin-bottom: 10px;
+}
+
+header p {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* Contenedor de las Tarjetas (Grid) */
+.content .comparativa-listas {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas como en tu boceto */
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* Estilo de las Tarjetas de Herramientas */
+.col-lista.active {
+    background: var(--panel-dark);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 320px;
+}
+
+/* Efectos Hover para las tarjetas */
+.col-lista.active:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-purple);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 
+                0 0 20px rgba(187, 134, 252, 0.1);
+}
+
+.col-lista h3 {
+    font-size: 1.8rem;
+    color: var(--accent-purple);
+    margin-bottom: 10px;
+}
+
+/* Botones dentro de las tarjetas */
+.btn-guardar {
+    width: 100%;
+    background-color: var(--accent-purple);
+    color: #121212;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.col-lista.active:hover .btn-guardar {
+    box-shadow: 0 0 15px var(--accent-purple);
+}
+
+/* Variación para el botón "Próximamente" o Cian */
+.col-lista:last-child .btn-guardar {
+    background-color: var(--accent-teal);
+    opacity: 0.8;
+}
+
+.col-lista:last-child:hover .btn-guardar {
+    opacity: 1;
+    box-shadow: 0 0 15px var(--accent-teal);
+}
+
+/* Responsive: Si la pantalla es pequeña, se apilan */
+@media (max-width: 768px) {
+    .content .comparativa-listas {
+        grid-template-columns: 1fr;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+}

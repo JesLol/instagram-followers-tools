@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extractor de Seguidores</title>
+    <link rel="stylesheet" href="../src/seguidores-style.css">
+    <script src="../src/comparar-seguidores.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="pantalla">
+        <header class="sidebar">
+            <h2>Mis Seguidores</h2>
+            <textarea id="input" placeholder="Pega el HTML aquí..."></textarea>
+            <button id="btnExtraer">Extraer y Comparar</button>
+            <div id="contenedor-boton-guardar"></div>
+        </header>
+
+        <main class="content">
+            <section id="seccion-cambios" class="panel-cambios" style="display: none;">
+                <h3>Cambios detectados</h3>
+                <div class="grid-cambios">
+                    <div class="col-cambios">
+                        <h4>✅ Nuevos seguidores</h4>
+                        <div id="nuevos-seguidores" class="lista-mini"></div>
+                    </div>
+                    <div class="col-cambios">
+                        <h4>❌ Te dejaron de seguir</h4>
+                        <div id="perdidos-seguidores" class="lista-mini"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="comparativa-listas">
+                <div class="col-lista">
+                    <h3>Lista anterior</h3>
+                    <p id="fecha-anterior" class="subtitulo"></p>
+                    <div id="lista-anterior" class="grid-seguidores"></div>
+                </div>
+                <div class="col-lista">
+                    <h3>Nueva lista</h3>
+                    <p class="subtitulo">Recién extraída</p>
+                    <div id="lista-nueva" class="grid-seguidores"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

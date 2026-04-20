@@ -3,47 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Extractor de Seguidores</title>
+    <title>IG Tools - Panel Principal</title>
     <link rel="stylesheet" href="src/style.css">
-    <script src="src/script.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="src/home-style.css">
 </head>
-<body>
+<body class="dark-mode">
     <div class="pantalla">
-        <header class="sidebar">
-            <h2>Mis Seguidores</h2>
-            <textarea id="input" placeholder="Pega el HTML aquí..."></textarea>
-            <button id="btnExtraer">Extraer y Comparar</button>
-            <div id="contenedor-boton-guardar"></div>
+        <header class="sidebar" style="text-align: center;">
+            <h1>Instagram Tools</h1>
+            <p>Selecciona una herramienta para comenzar el análisis.</p>
         </header>
 
         <main class="content">
-            <section id="seccion-cambios" class="panel-cambios" style="display: none;">
-                <h3>Cambios detectados</h3>
-                <div class="grid-cambios">
-                    <div class="col-cambios">
-                        <h4>✅ Nuevos seguidores</h4>
-                        <div id="nuevos-seguidores" class="lista-mini"></div>
-                    </div>
-                    <div class="col-cambios">
-                        <h4>❌ Te dejaron de seguir</h4>
-                        <div id="perdidos-seguidores" class="lista-mini"></div>
-                    </div>
+            <div class="comparativa-listas" style="grid-template-columns: 1fr 1fr; display: grid;">
+                
+                <div class="col-lista active" style="text-align: center; cursor: pointer;" onclick="location.href='seguidores/index.html'">
+                    <h3>Analizador de Seguidores</h3>
+                    <p style="margin: 20px 0; color: #a0a0a0;">Compara tu lista actual contra la base de datos para detectar quién te dejó de seguir o quién es nuevo.</p>
+                    <button class="btn-guardar">Abrir Herramienta</button>
                 </div>
-            </section>
 
-            <section class="comparativa-listas">
-                <div class="col-lista">
-                    <h3>Lista anterior</h3>
-                    <p id="fecha-anterior" class="subtitulo"></p>
-                    <div id="lista-anterior" class="grid-seguidores"></div>
+                <div class="col-lista active" style="text-align: center; cursor: pointer;" onclick="location.href='seguidos/index.html'">
+                    <h3>Seguidos vs Seguidores</h3>
+                    <p style="margin: 20px 0; color: #a0a0a0;">Cruza tus listas para ver a quién sigues que no te sigue de vuelta (unfollow mutuo).</p>
+                    <button class="btn-guardar" style="background-color: #03dac6;">Abrir Herramienta</button>
                 </div>
-                <div class="col-lista">
-                    <h3>Nueva lista</h3>
-                    <p class="subtitulo">Recién extraída</p>
-                    <div id="lista-nueva" class="grid-seguidores"></div>
-                </div>
-            </section>
+
+            </div>
         </main>
     </div>
 </body>
